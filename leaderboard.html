@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - SkillConnect Portal</title>
+  <link rel="icon" type="image/x-icon" href="icon.png">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --dark-color: #2b2d42;
+      --light-color: #f8f9fa;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .sidebar {
+      height: 100%;
+      width: 280px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(180deg, var(--dark-color) 0%, var(--primary-color) 100%);
+      padding: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .sidebar .logo {
+      text-align: center;
+      color: #fff;
+      font-size: 1.8em;
+      font-weight: 700;
+      margin-bottom: 40px;
+      padding: 15px;
+     
+      border-radius: 12px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      text-decoration: none;
+      font-size: 1.1em;
+      color: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a i {
+      width: 30px;
+      font-size: 1.2em;
+      margin-right: 15px;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .main_content {
+      margin-left: 280px;
+      padding: 30px;
+      background-color: #f8f9fa;
+      min-height: 100vh;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: var(--dark-color);
+      font-weight: 700;
+      margin: 0;
+      font-size: 2.2em;
+    }
+
+    .notification-bell {
+      font-size: 1.4em;
+      color: var(--dark-color);
+      padding: 10px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .notification-bell:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    .course-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .course-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .course-card:hover .course-image img {
+      transform: scale(1.05);
+    }
+
+    .course-content {
+      padding: 20px;
+    }
+
+    .course-category {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-color);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+
+    .course-card h3 {
+      color: var(--dark-color);
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+    .course-card p {
+      color: #6c757d;
+      font-size: 0.95em;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-enroll {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-enroll:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    /* Leaderboard Styles */
+    .leaderboard-section {
+      margin-top: 40px;
+    }
+
+    .leaderboard-title {
+      color: var(--dark-color);
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .leaderboard-title i {
+      margin-right: 10px;
+      color: var(--accent-color);
+    }
+
+    .leaderboard-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .leaderboard-tabs {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .leaderboard-tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      color: #6c757d;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .leaderboard-tab.active {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-color);
+    }
+
+    .leaderboard-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 10px;
+      border-bottom: 1px solid #eee;
+      transition: all 0.3s ease;
+    }
+
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+
+    .leaderboard-item:hover {
+      background: rgba(67, 97, 238, 0.05);
+    }
+
+    .leaderboard-rank {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-right: 15px;
+    }
+
+    .leaderboard-rank.top {
+      background: #ffd700;
+      color: #333;
+    }
+
+    .leaderboard-user {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .leaderboard-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #e9ecef;
+      color: var(--dark-color);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .leaderboard-info {
+      flex: 1;
+    }
+
+    .leaderboard-name {
+      font-weight: 600;
+      color: var(--dark-color);
+      margin: 0;
+    }
+
+    .leaderboard-course {
+      font-size: 0.85em;
+      color: #6c757d;
+      margin: 0;
+    }
+
+    .leaderboard-score {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .leaderboard-score i {
+      margin-right: 5px;
+    }
+
+    .leaderboard-progress {
+      width: 100px;
+      height: 8px;
+      background: #e9ecef;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-right: 10px;
+    }
+
+    .leaderboard-progress-bar {
+      height: 100%;
+      background: var(--primary-color);
+    }
+
+    .view-all {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .view-all-btn {
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .view-all-btn:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 0;
+        padding: 0;
+      }
+      .main_content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div class="logo"><img style="width: 110%;border-radius: 10px;" src="mod Screenshot 2025-04-04 160517.png"></div>
+    <a href="userprofile.html"><i class="fas fa-user"></i>Profile</a>
+    <a href="portal.html"><i class="fas fa-book-open"></i>Suggested Courses</a>
+    <a href="discussions.html" target="_blank"><i class="fas fa-comments"></i>Discussions</a>
+    <a href="leaderboard.html"><i class="fa-solid fa-ranking-star"></i>leader Board</a>
+    <a href="Support.html" target="_blank"><i class="fas fa-headset"></i>Support</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main_content">
+    <div class="header">
+      <h1>Welcome Back, Learner! 👋</h1>
+      <a href="#" class="notification-bell"><i class="fas fa-bell"></i></a>
+    </div>
+    <p class="text-muted mb-4">Continue your learning journey with these courses</p>
+
+    <!-- Course container was removed from here -->
+
+    <!-- Leaderboard Section -->
+    <div class="leaderboard-section">
+      <h2 class="leaderboard-title"><i class="fas fa-trophy"></i> Performance Leaderboard</h2>
+      
+      <div class="leaderboard-card">
+        <div class="leaderboard-tabs">
+          <div class="leaderboard-tab active">All Courses</div>
+          <div class="leaderboard-tab">Development</div>
+          <div class="leaderboard-tab">Data Science</div>
+          <div class="leaderboard-tab">AI/ML</div>
+        </div>
+        
+        <ul class="leaderboard-list">
+          <!-- Top Performer -->
+          <li class="leaderboard-item">
+            <div class="leaderboard-rank top">1</div>
+            <div class="leaderboard-user">
+              <div class="leaderboard-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="leaderboard-info">
+                <h5 class="leaderboard-name">Sai</h5>
+                <p class="leaderboard-course">Full Stack Development, Advanced Data Science</p>
+              </div>
+            </div>
+            <div class="leaderboard-score">
+              <div class="leaderboard-progress">
+                <div class="leaderboard-progress-bar" style="width: 98%;"></div>
+              </div>
+              <span>980 pts</span>
+            </div>
+          </li>
+          
+          <!-- 2nd Place -->
+          <li class="leaderboard-item">
+            <div class="leaderboard-rank">2</div>
+            <div class="leaderboard-user">
+              <div class="leaderboard-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="leaderboard-info">
+                <h5 class="leaderboard-name">Sudharshan</h5>
+                <p class="leaderboard-course">Machine Learning Fundamentals</p>
+              </div>
+            </div>
+            <div class="leaderboard-score">
+              <div class="leaderboard-progress">
+                <div class="leaderboard-progress-bar" style="width: 92%;"></div>
+              </div>
+              <span>920 pts</span>
+            </div>
+          </li>
+          
+          <!-- 3rd Place -->
+          <li class="leaderboard-item">
+            <div class="leaderboard-rank">3</div>
+            <div class="leaderboard-user">
+              <div class="leaderboard-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="leaderboard-info">
+                <h5 class="leaderboard-name">Abhinav</h5>
+                <p class="leaderboard-course">Advanced Data Science</p>
+              </div>
+            </div>
+            <div class="leaderboard-score">
+              <div class="leaderboard-progress">
+                <div class="leaderboard-progress-bar" style="width: 85%;"></div>
+              </div>
+              <span>850 pts</span>
+            </div>
+          </li>
+          
+          <!-- 4th Place -->
+          <li class="leaderboard-item">
+            <div class="leaderboard-rank">4</div>
+            <div class="leaderboard-user">
+              <div class="leaderboard-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="leaderboard-info">
+                <h5 class="leaderboard-name">Rohit</h5>
+                <p class="leaderboard-course">Full Stack Development</p>
+              </div>
+            </div>
+            <div class="leaderboard-score">
+              <div class="leaderboard-progress">
+                <div class="leaderboard-progress-bar" style="width: 78%;"></div>
+              </div>
+              <span>780 pts</span>
+            </div>
+          </li>
+          
+          <!-- 5th Place -->
+          <li class="leaderboard-item">
+            <div class="leaderboard-rank">5</div>
+            <div class="leaderboard-user">
+              <div class="leaderboard-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="leaderboard-info">
+                <h5 class="leaderboard-name">David</h5>
+                <p class="leaderboard-course">Machine Learning Fundamentals</p>
+              </div>
+            </div>
+            <div class="leaderboard-score">
+              <div class="leaderboard-progress">
+                <div class="leaderboard-progress-bar" style="width: 72%;"></div>
+              </div>
+              <span>720 pts</span>
+            </div>
+          </li>
+        </ul>
+        
+        <div class="view-all">
+          <button class="view-all-btn">View Full Leaderboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    // Simple tab functionality for leaderboard
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.leaderboard-tab');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          // Here you would typically filter the leaderboard based on the selected category
+          // For demo purposes, we're just changing the active state
+        });
+      });
+    });
+  </script>
+</body>
+</html>

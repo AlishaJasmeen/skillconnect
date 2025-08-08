@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - SkillConnect Portal</title>
+  <link rel="icon" type="image/x-icon" href="icon.png">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3f37c9;
+      --accent-color: #4895ef;
+      --dark-color: #2b2d42;
+      --light-color: #f8f9fa;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .sidebar {
+      height: 100%;
+      width: 280px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(180deg, var(--dark-color) 0%, var(--primary-color) 100%);
+      padding: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+    }
+
+    .sidebar .logo {
+      text-align: center;
+      color: #fff;
+      font-size: 1.8em;
+      font-weight: 700;
+      margin-bottom: 40px;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .sidebar a {
+      padding: 15px 20px;
+      text-decoration: none;
+      font-size: 1.1em;
+      color: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a i {
+      width: 30px;
+      font-size: 1.2em;
+      margin-right: 15px;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transform: translateX(5px);
+    }
+
+    .main_content {
+      margin-left: 280px;
+      padding: 30px;
+      background-color: #f8f9fa;
+      min-height: 100vh;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      color: var(--dark-color);
+      font-weight: 700;
+      margin: 0;
+      font-size: 2.2em;
+    }
+
+    .notification-bell {
+      font-size: 1.4em;
+      color: var(--dark-color);
+      padding: 10px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .notification-bell:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .course-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-self: space-between;
+      height:400px;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .course-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .course-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .course-card:hover .course-image img {
+      transform: scale(1.05);
+    }
+
+    .course-content {
+      padding: 25px;
+    }
+
+    .course-category {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-color);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+
+    .course-card h3 {
+      color: var(--dark-color);
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+    .course-card p {
+      color: #6c757d;
+      font-size: 0.95em;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-enroll {
+      background: var(--primary-color);
+      color: white; /* Ensure text is white by default */
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      width: 100px;
+      text-decoration: none; /* Remove underline */
+      margin-top: auto;
+      align-self: center;
+    
+    }
+
+    .btn-enroll:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+      color: rgb(6, 1, 1); /* Ensures the text remains white on hover */
+      text-decoration: none; /* Remove underline on hover */
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 0;
+        padding: 0;
+      }
+      .main_content {
+        margin-left: 0;
+      }
+    }
+
+
+
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <div class="logo"><img style="width: 110%;border-radius: 10px;" src="mod Screenshot 2025-04-04 160517.png"></div>
+    <a href="userprofile.html"><i class="fas fa-user"></i>Profile</a>
+    <a href="portal.html"><i class="fas fa-book-open"></i>Suggested Courses</a>
+    <a href="discussions.html" target="_blank"><i class="fas fa-comments"></i>Discussions</a>
+    <a href="leaderboard.html"><i class="fa-solid fa-ranking-star"></i>leader Board</a>
+    <a href="Support.html" target="_blank"><i class="fas fa-headset"></i>Support</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main_content">
+    <!-- Inside the header -->
+    <div class="header">
+      <h1>Welcome Back, Learner! 👋</h1>
+      <div class="header-icons">
+        <a href="#" class="notification-bell"><i class="fas fa-bell"></i></a>
+      
+      </div>
+    </div>
+    
+    
+
+    <p class="text-muted mb-4">🔎Here are some suggested courses for you Continue your learning journey to enhance your skills</p>
+
+    <div class="card-container">
+      <!-- Course Card 1 -->
+      <div class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Web Development">
+          <span class="course-category">Development</span>
+        </div>
+        <div class="course-content">
+          <h3>Full Stack Development</h3>
+          <p>Master modern web development with HTML5, CSS3, JavaScript, Node.js, and React. Build complete web applications from scratch.</p>
+          <a href="fullstack.html" class="btn-enroll">👉Enroll Now</a>
+        </div>
+      </div>
+
+      <!-- Course Card 2 -->
+      <div class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Data Science">
+          <span class="course-category">Data Science</span>
+        </div>
+        <div class="course-content">
+          <h3>Advanced Data Science</h3>
+          <p>Learn Python, Pandas, Machine Learning, and Data Visualization techniques to become a professional Data Scientist.</p>
+          <a href="datascience.html" class="btn-enroll">👉Enroll Now</a>
+        </div>
+      </div>
+
+      <!-- Course Card 3 -->
+      <div class="course-card">
+        <div class="course-image">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="AI/ML">
+          <span class="course-category">AI/ML</span>
+        </div>
+        <div class="course-content">
+          <h3>Machine Learning Fundamentals</h3>
+          <p>Dive into the world of Artificial Intelligence and Machine Learning with TensorFlow and PyTorch frameworks.</p>
+          <a href="machinelearning.html" class="btn-enroll">👉Enroll Now</a>
+        </div>
+      </div>
+
+      <!-- Course Card 4 -->
+      <div class="course-card">
+        <div class="course-image">
+          <img src="https://www.nationalretail.org.au/app/uploads/2023/10/StockImages_01.jpg" alt="cyber Security">
+          <span class="course-category">Cyber Security</span>
+        </div>
+        <div class="course-content">
+          <h3>Cyber Security Essentials</h3>
+          <p>Learn how to secure networks, prevent cyber threats, and understand the fundamentals of ethical hacking and penetration testing.</p>
+          <a href="CyberSecurity.html" class="btn-enroll">👉Enroll Now</a>
+        </div>
+      </div>
+
+      <!-- Course Card 5 -->
+      <div class="course-card">
+        <div class="course-image">
+          <img src="https://wallpaperaccess.com/full/1805473.jpg" alt="Cloud Computing">
+          <span class="course-category">Cloud Computing</span>
+        </div>
+        <div class="course-content">
+          <h3>Cloud Computing Basics</h3>
+          <p>Explore cloud technologies, services like AWS and Azure, and learn how to architect scalable systems.</p>
+          <a href="CloudComputing.html" class="btn-enroll">👉Enroll Now</a>
+        </div>
+      </div>
+
+      <!-- Course Card 6 -->
+      <div class="course-card">
+        <div class="course-image">
+          <img src="https://wallpaperaccess.com/full/4570730.jpg" alt="Mobile App Development">
+          <span class="course-category">Mobile Development</span>
+        </div>
+        <div class="course-content">
+          <h3>Mobile App Development</h3>
+          <p>Learn to build native mobile applications for Android and iOS using Java, Swift, and Flutter.</p>
+          <a href="MobileApp.html" class="btn-enroll">👉Enroll Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+  
+    // Get the button and modal elements
+const enrollButtons = document.querySelectorAll('.btn-enroll');
+const modal = document.getElementById('enrollModal');
+const modalCloseBtn = document.getElementById('modal-close-btn');
+
+// Add event listener to each enroll button
+enrollButtons.forEach(button => {
+  button.addEventListener('click', (event) => {
+    // Prevent default behavior of the button (e.g., navigating immediately)
+    event.preventDefault();
+
+    // Show the modal
+    $('#enrollModal').modal('show');
+    
+    // After a short delay, redirect to the course page
+    setTimeout(() => {
+      // Redirect to the course page
+      window.location.href = button.getAttribute('href');
+    }, 2000); // Redirect after 2 seconds
+  });
+});
+
+// Optional: Close the modal when the "OK" button is clicked
+modalCloseBtn.addEventListener('click', () => {
+  $('#enrollModal').modal('hide');
+});
+
+  </script>
+  <!-- Modal for enrollment success notification -->
+<div class="modal" tabindex="-1" role="dialog" id="enrollModal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Course Enrollment</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Course Enrolled Successfully!</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="modal-close-btn">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+</body>
+</html>

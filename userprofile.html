@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - SkillConnect</title>
+    <link rel="icon" type="image/x-icon" href="https://res.cloudinary.com/db9r5kzvb/image/upload/v1692369756/Screenshot_2023-08-18_201112_whhen6.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .recommendations-section {
+    margin-top: 2rem;
+}
+
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.recommendation-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+}
+
+.recommendation-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 2px solid var(--primary-color);
+}
+
+.recommendation-card h4 {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.recommendation-card p {
+    color: var(--text-light);
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.connect-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.connect-btn:hover {
+    background: var(--secondary-color);
+}
+
+.message-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1001;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.message-input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    margin: 1rem 0;
+    resize: vertical;
+    min-height: 100px;
+}
+
+.send-message-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.send-message-btn:hover {
+    background: #9333ea;
+}
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #4f46e5;
+            --accent-color: #a855f7;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-light);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+            position: fixed;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .profile {
+            text-align: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .profile h3 {
+            color: var(--text-dark);
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile p {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            margin-top: 2rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--text-light);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            transform: translateX(4px);
+        }
+
+        .nav-link i {
+            width: 28px;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 2rem;
+            transition: 0.3s;
+        }
+
+        .toggle-sidebar {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-title {
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .profile-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1000;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .toggle-sidebar {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-sidebar"><i class="fas fa-bars"></i></button>
+    
+    <div class="sidebar">
+        <div class="profile">
+            <img src="https://as2.ftcdn.net/v2/jpg/02/10/70/13/1000_F_210701394_juARL2AoYEzgYZWI5zHmcGXmqWwQS8L2.jpg" alt="Profile">
+            <h3>{{ name }}</h3>
+            <p>{{ role }}</p>
+        </div>
+       
+        
+        <nav class="nav-menu">
+            <div class="nav-item">
+                <a href="portal.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>home</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+            
+            <div class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+    
+</nav>
+</div>
+
+    <main class="main-content">
+        <div class="profile-header">
+            <h1 class="profile-title">Your Profile</h1>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-card">
+                <h3>Personal Information</h3>
+                <div class="info-item">
+                    <span class="info-label">Full Name:</span>
+                    <span class="info-value">{{ name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Contact:</span>
+                    <span class="info-value">{{ contact }}</span>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3>Academic Details</h3>
+                <div class="info-item">
+                    <span class="info-label">Role:</span>
+                    <span class="info-value">{{ role }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Department:</span>
+                    <span class="info-value">{{ branch }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Address:</span>
+                    <span class="info-value">{{ address }}</span>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3>Technologies /Skills I Know</h3>
+                <div id="tech-list"></div>
+                <div class="form-group">
+                    <label class="form-label">Technology Name</label>
+                    <input type="text" id="tech-name" class="form-input" placeholder="e.g., JavaScript">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Rating (1 to 5)</label>
+                    <input type="number" id="tech-rating" class="form-input" min="1" max="5" placeholder="e.g., 4">
+                </div>
+                <button class="submit-btn" onclick="addTechnology()">Add Technology</button>
+            </div>
+        </div>
+        <section class="recommendations-section">
+            <h2 class="profile-title">People You May Know</h2>
+            <div class="recommendations-grid">
+                <div class="recommendation-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                    <h4>Sarah Johnson</h4>
+                    <p>Frontend Developer at TechCorp</p>
+                    <button class="connect-btn" 
+                            onclick="navigateToChat('Sarah Johnson', 'https://randomuser.me/api/portraits/women/44.jpg')">
+                        Connect
+                    </button>
+                </div>
+                <div class="recommendation-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
+                    <h4>Michael Chen</h4>
+                    <p>UX Designer at DesignHub</p>
+                    <button class="connect-btn" 
+                            onclick="navigateToChat('Michael Chen', 'https://randomuser.me/api/portraits/men/32.jpg')">
+                        Connect
+                    </button>
+                </div>
+                <div class="recommendation-card">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="James Okafor">
+                    <h4>James Okafor</h4>
+                    <p>DevOps Engineer at CloudScale</p>
+                    <p class="skills">AWS | Kubernetes | CI/CD</p>
+                    <button class="connect-btn" 
+                            onclick="navigateToChat('James Okafor', 'https://randomuser.me/api/portraits/men/75.jpg')">
+                        Connect
+                    </button>
+                </div><div class="recommendation-card">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sophia Martinez">
+                    <h4>Sophia Martinez</h4>
+                    <p>Lead UX Designer at CreativeMinds</p>
+                    <p class="skills">Figma | User Research | Prototyping</p>
+                    <button class="connect-btn" 
+                            onclick="navigateToChat('Sophia Martinez', 'https://randomuser.me/api/portraits/women/65.jpg')">
+                        Connect
+                    </button>
+                </div>
+                <div class="recommendation-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya Patel">
+                    <h4>Priya Patel</h4>
+                    <p>Backend Developer at DataSystems</p>
+                    <button class="connect-btn" 
+                            onclick="navigateToChat('Priya Patel', 'https://randomuser.me/api/portraits/women/68.jpg')">
+                        Connect
+                    </button>
+                </div>
+            </div>
+            
+        </section>
+        
+        
+    </main>
+
+    <script>
+        document.querySelector('.toggle-sidebar').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+
+        function loadTechnologies() {
+            const techList = JSON.parse(localStorage.getItem("technologies")) || [];
+            const techContainer = document.getElementById("tech-list");
+            techContainer.innerHTML = "";
+
+            techList.forEach((tech, index) => {
+                const techItem = document.createElement("div");
+                techItem.classList.add("info-item");
+                techItem.innerHTML = `
+                    <span class="info-label">${tech.name}</span>
+                    <span class="info-value">Rating: ${tech.rating}/5</span>
+                    <button onclick="removeTechnology(${index})" style="margin-left: 10px; color: red; border: none; background: none; cursor: pointer;">Remove</button>
+                `;
+                techContainer.appendChild(techItem);
+            });
+        }
+
+// Replace the modal functions with this navigation function
+function navigateToChat(recipient, avatar) {
+    // Store recipient info in localStorage
+    localStorage.setItem('currentRecipient', JSON.stringify({
+        name: recipient,
+        avatar: avatar
+    }));
+    
+    // Navigate to chat page with recipient info in URL
+    window.location.href = `chat.html?name=${encodeURIComponent(recipient)}&avatar=${encodeURIComponent(avatar)}`;
+}
+
+// Update your recommendation cards to use navigateToChat
+// Change the onclick handlers in your recommendation cards to:
+// onclick="navigateToChat('Sarah Johnson', 'https://randomuser.me/api/portraits/women/44.jpg')"
+
+
+        function addTechnology() {
+            const name = document.getElementById("tech-name").value.trim();
+            const rating = parseInt(document.getElementById("tech-rating").value.trim());
+
+            if (!name || isNaN(rating) || rating < 1 || rating > 5) {
+                alert("Please enter a valid technology name and rating between 1 and 5.");
+                return;
+            }
+
+            const techList = JSON.parse(localStorage.getItem("technologies")) || [];
+            techList.push({ name, rating });
+            localStorage.setItem("technologies", JSON.stringify(techList));
+            loadTechnologies();
+
+            document.getElementById("tech-name").value = "";
+            document.getElementById("tech-rating").value = "";
+        }
+
+        function removeTechnology(index) {
+            const techList = JSON.parse(localStorage.getItem("technologies")) || [];
+            techList.splice(index, 1);
+            localStorage.setItem("technologies", JSON.stringify(techList));
+            loadTechnologies();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const userData = JSON.parse(localStorage.getItem("user"));
+            if (userData) {
+                document.body.innerHTML = document.body.innerHTML
+                    .replaceAll("{{ name }}", userData.name)
+                    .replaceAll("{{ email }}", userData.email)
+                    .replaceAll("{{ contact }}", userData.contact)
+                    .replaceAll("{{ role }}", userData.role)
+                    .replaceAll("{{ branch }}", userData.branch)
+                    .replaceAll("{{ address }}", userData.address);
+            } else {
+                window.location.href = "login.html";
+            }
+
+            loadTechnologies();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="icon.png">
+  <title>SkillConnect - Support Page</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Inline CSS -->
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    header {
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    h1, h2, h3, p {
+      animation: fadeInDown 1s ease;
+    }
+
+    .about-box {
+      background: #f0f4ff;
+      padding: 30px 40px;
+      margin: 20px auto 40px auto;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      max-width: 800px;
+      text-align: center;
+      color: #2c3e50;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      margin: 20px 0;
+      color: #222;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .chat-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #5e60ce;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      padding: 15px 18px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .chat-button:hover {
+      background-color: #4ea8de;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="text-center p-5 text-white bg-primary">
+    <h1>SkillConnect Support</h1>
+    <p>We're here to help you! 💬</p>
+  </header>
+
+  <!-- About Box -->
+  <div class="about-box">
+    <h2>About SkillConnect ℹ️</h2>
+    <p>SkillConnect is a vibrant platform where students exchange skills, collaborate on innovative projects, and grow together!</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container my-5">
+
+    <!-- Search Bar -->
+    <section class="mb-5">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search help topics..." />
+        <button class="btn btn-primary" type="button">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Help Topics -->
+    <section class="row text-center mb-5">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 hover-effect">
+          <div class="card-body">
+            <i class="fas fa-user-plus fa-2x mb-3 text-primary"></i>
+            <h5 class="card-title">Account Creation</h5>
+            <p class="card-text">Create and manage your SkillConnect account securely.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 hover-effect">
+          <div class="card-body">
+            <i class="fas fa-project-diagram fa-2x mb-3 text-success"></i>
+            <h5 class="card-title">Project Collaboration</h5>
+            <p class="card-text">Join, create, and manage skill-exchange projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100 hover-effect">
+          <div class="card-body">
+            <i class="fas fa-shield-alt fa-2x mb-3 text-warning"></i>
+            <h5 class="card-title">Privacy & Security</h5>
+            <p class="card-text">How we protect your data and ensure safe interactions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="mb-5">
+      <h2>Frequently Asked Questions</h2>
+      <div class="accordion" id="faqAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq1">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1">
+              How do I reset my password?
+            </button>
+          </h2>
+          <div id="faqCollapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Go to the login page → Click "Forgot Password" → Follow the instructions sent to your email.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq2">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2">
+              How can I find someone to teach me a skill?
+            </button>
+          </h2>
+          <div id="faqCollapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Browse the Skill List page and send a session request to the user whose skill matches your need.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="faq3">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3">
+              How do I cancel a session?
+            </button>
+          </h2>
+          <div id="faqCollapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Go to "My Sessions" page → Find the session → Click "Cancel Session".
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="mb-5">
+      <h2>Contact Us</h2>
+      <form id="supportForm" class="row g-3" onsubmit="sendMessage(); return false;">
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder="Your Name" required />
+        </div>
+        <div class="col-md-6">
+          <input type="email" class="form-control" placeholder="Your Email" required />
+        </div>
+        <div class="col-12">
+          <textarea class="form-control" placeholder="Describe your issue..." rows="4" required></textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-success w-100">Send Message 📤</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="text-center mb-5">
+      <p><i class="fas fa-envelope"></i> Email us: support@skillconnect.com</p>
+      <p><i class="fas fa-phone"></i> Call us: +91 9876543210</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center p-3">
+    <p>
+      © 2025 SkillConnect 🌐 |
+      <a href="#" class="text-white">Privacy Policy</a> |
+      <a href="#" class="text-white">Terms of Service</a>
+    </p>
+  </footer>
+
+  <!-- Floating Chatbot Button -->
+  <button class="chat-button" onclick="comingSoon()">
+    <i class="fas fa-comments"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    function comingSoon() {
+      Swal.fire({
+        icon: 'info',
+        title: 'Chatbot coming soon! 🚀',
+        showConfirmButton: false,
+        timer: 2000
+      });
+    }
+
+    function sendMessage() {
+      Swal.fire({
+        icon: 'success',
+        title: 'Message Sent!',
+        text: 'Thank you for contacting us. 📬',
+        showConfirmButton: false,
+        timer: 2500
+      });
+    }
+  </script>
+</body>
+</html>

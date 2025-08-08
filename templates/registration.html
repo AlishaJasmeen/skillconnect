@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Student Portal</title>
+    <link href="{{ url_for('static', filename='main.css') }}" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles (Mobile First) */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            transition: transform 0.3s ease;
+        }
+
+        h2 {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .form-control {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input, textarea, select {
+            width: 90%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        select{
+            width: 98%;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 768px) {
+            body {
+                padding: 30px;
+            }
+
+            .container {
+                padding: 2.5rem;
+                border-radius: 20px;
+                margin: 2rem 0;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .form-control {
+                margin-bottom: 1.5rem;
+            }
+
+            label {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            input, textarea, select {
+                padding: 0.8rem 1.2rem;
+                border-radius: 8px;
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .login-link {
+                font-size: 1rem;
+            }
+        }
+
+        /* Enhancements for very small screens */
+        @media (max-width: 360px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Join Our Community</h2>
+        <form id="form" action="{{ url_for('register')}}" method="post">
+            <div class="form-control">
+                <label for="name">Full Name</label>
+                <input type="text" name="name" id="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-control">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-control">
+                <label for="mobile">Contact Number</label>
+                <input type="tel" name="mobile" id="mobile" placeholder="+91 98765 43210" required>
+            </div>
+
+            <div class="form-control">
+                <label for="address">Address</label>
+                <textarea name="address" id="address" placeholder="Enter your complete address" required></textarea>
+            </div>
+
+            <div class="form-control">
+                <label for="role">Your Role</label>
+                <select id="role" name="role" required>
+                    <option value="" disabled selected>Select your role</option>
+                    <option value="0">Faculty</option>
+                    <option value="1">Student</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label for="branch">Department</label>
+                <select id="branch" name="branch" required>
+                    <option value="" disabled selected>Choose your department</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="EEE">Electrical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="CSE">Computer Science</option>
+                </select>
+            </div>
+
+            <div class="form-control">
+                <label for="pwd">Create Password</label>
+                <input type="password" name="pwd" id="pwd" placeholder="12345678" required>
+            </div>
+
+            <button type="submit" class="btn">Create Account</button>
+            
+            <div class="login-link">
+                <p>Already have an account? <a href="C:\Users\premc\OneDrive\Desktop\SKILL Connect\login.html">Sign in here</a></p>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
